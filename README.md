@@ -1,29 +1,39 @@
-# portfolio
+# Portfolio
 
-## Project setup
-```
+## Setup
+
+```sh
 npm install
 ```
 
-### Compiles and hot-reloads for development
-```
+### Development server
+
+```sh
 npm run serve
 ```
 
-### Compiles and minifies for production
-```
+### Production build
+
+```sh
 npm run build
 ```
 
-### Run your unit tests
-```
+### Unit tests
+
+```sh
 npm run test:unit
 ```
 
-### Lints and fixes files
+### Type checking
+
+```sh
+npm run typecheck
 ```
+
+### Lint
+
+```sh
 npm run lint
 ```
 
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+Vite settings are in `vite.config.mts`. See the [Vite documentation](https://vite.dev/guide/).

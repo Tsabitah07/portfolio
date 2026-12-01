@@ -1,18 +1,28 @@
 <template>
-  <div class="home">
-    <img alt="Vue logo" src="../assets/logo.png" />
-    <HelloWorld msg="Welcome to Your Vue.js + TypeScript App" />
-  </div>
+  <main>
+    <SiteHeader />
+    <HeroSection />
+    <AboutSection />
+    <ExperienceSection />
+    <SkillsSection />
+    <ProjectsSection />
+    <ContactSection />
+    <SiteFooter />
+  </main>
 </template>
 
-<script lang="ts">
-import { defineComponent } from "vue";
-import HelloWorld from "@/components/HelloWorld.vue"; // @ is an alias to /src
+<script setup lang="ts">
+import { onMounted } from "vue";
+import AboutSection from "@/components/AboutSection.vue";
+import ContactSection from "@/components/ContactSection.vue";
+import ExperienceSection from "@/components/ExperienceSection.vue";
+import HeroSection from "@/components/HeroSection.vue";
+import ProjectsSection from "@/components/ProjectsSection.vue";
+import SiteFooter from "@/components/SiteFooter.vue";
+import SiteHeader from "@/components/SiteHeader.vue";
+import SkillsSection from "@/components/SkillsSection.vue";
 
-export default defineComponent({
-  name: "HomeView",
-  components: {
-    HelloWorld,
-  },
+onMounted(() => {
+  document.title = "Inas Tsabitah Dien — Fullstack Developer";
 });
 </script>
