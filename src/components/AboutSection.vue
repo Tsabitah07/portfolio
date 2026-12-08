@@ -18,7 +18,7 @@
           — experiences that have taught me how to collaborate, stay organized,
           and bring people together around an idea.
         </p>
-        <a class="text-link" href="mailto:inas.tsabitah22@gmail.com">
+        <a class="text-link" href="https://docs.google.com/document/d/1tu-GTQ7HWTNrFbdZFv1NvMrIijT-zyviQmeiR4Pmwl8/edit?usp=drivesdk">
           Get to know me <span aria-hidden="true">↗</span>
         </a>
       </div>
