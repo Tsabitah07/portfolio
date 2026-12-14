@@ -10,7 +10,6 @@
           <p class="eyebrow">{{ project.category }}</p>
           <p class="detail-number">PROJECT {{ project.number }} / 06</p>
           <h1>{{ project.title }}</h1>
-          <p class="detail-description">{{ project.detail }}</p>
           <div class="detail-actions">
             <a
               v-if="project.href"
@@ -27,18 +26,54 @@
             >
           </div>
         </div>
-        <div class="detail-art" :class="project.visual" aria-hidden="true">
-          <span class="art-corner">{{ project.number }} — SELECTED WORK</span>
-          <div class="detail-window">
-            <div class="window-top"><i></i><i></i><i></i></div>
-            <span class="window-type">{{ project.category }}</span>
-            <strong>{{ project.title }}</strong>
-            <p>{{ project.description }}</p>
-            <div class="window-footer">
-              <span>INAS TSABITAH DIEN</span><span>↗</span>
-            </div>
+        <div
+          class="detail-gallery"
+          :class="project.visual"
+          role="region"
+          :aria-label="`${project.title} image gallery`"
+        >
+          <img
+            v-if="currentImage"
+            class="gallery-image"
+            :src="currentImage"
+            :alt="`${project.title} image ${activeImageIndex + 1}`"
+          />
+          <div v-else class="gallery-placeholder">
+            <span>Project image gallery</span>
+            <p>Add images to this project's <code>images</code> list.</p>
           </div>
-          <span class="art-orbit"></span>
+          <span v-if="project.images?.length" class="gallery-count">
+            {{ activeImageIndex + 1 }} / {{ project.images.length }}
+          </span>
+          <template v-if="project.images && project.images.length > 1">
+            <button
+              class="gallery-control gallery-previous"
+              type="button"
+              aria-label="Previous image"
+              @click="showPreviousImage"
+            >
+              ‹
+            </button>
+            <button
+              class="gallery-control gallery-next"
+              type="button"
+              aria-label="Next image"
+              @click="showNextImage"
+            >
+              ›
+            </button>
+            <div class="gallery-dots" aria-label="Choose an image">
+              <button
+                v-for="(_, index) in project.images"
+                :key="index"
+                type="button"
+                :class="{ active: index === activeImageIndex }"
+                :aria-label="`Show image ${index + 1}`"
+                :aria-current="index === activeImageIndex ? 'true' : undefined"
+                @click="activeImageIndex = index"
+              ></button>
+            </div>
+          </template>
         </div>
       </div>
       <div class="detail-info">
@@ -87,7 +122,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, watch } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import SiteFooter from "@/components/SiteFooter.vue";
 import SiteHeader from "@/components/SiteHeader.vue";
@@ -97,6 +132,25 @@ const route = useRoute();
 const project = computed(() =>
   projects.find((item) => item.slug === String(route.params.slug))
 );
+const activeImageIndex = ref(0);
+const currentImage = computed(
+  () => project.value?.images?.[activeImageIndex.value] ?? ""
+);
+
+const showPreviousImage = () => {
+  const imageCount = project.value?.images?.length ?? 0;
+  if (imageCount > 1) {
+    activeImageIndex.value =
+      (activeImageIndex.value - 1 + imageCount) % imageCount;
+  }
+};
+
+const showNextImage = () => {
+  const imageCount = project.value?.images?.length ?? 0;
+  if (imageCount > 1) {
+    activeImageIndex.value = (activeImageIndex.value + 1) % imageCount;
+  }
+};
 
 const updateTitle = () => {
   document.title = project.value
@@ -106,6 +160,9 @@ const updateTitle = () => {
 
 onMounted(updateTitle);
 watch(project, updateTitle);
+watch(project, () => {
+  activeImageIndex.value = 0;
+});
 </script>
 
 <style scoped>
@@ -192,7 +249,7 @@ h1 {
   font-size: 11px;
 }
 
-.detail-art {
+.detail-gallery {
   position: relative;
   display: grid;
   min-height: 365px;
@@ -202,20 +259,12 @@ h1 {
   isolation: isolate;
 }
 
-.detail-art::before,
-.detail-art::after {
+.gallery-image {
   position: absolute;
-  z-index: -1;
-  width: 370px;
-  height: 370px;
-  border: 1px solid rgba(32, 54, 39, 0.13);
-  border-radius: 50%;
-  content: "";
-}
-
-.detail-art::after {
-  width: 280px;
-  height: 280px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .visual-green {
@@ -239,88 +288,98 @@ h1 {
 .visual-yellow {
   background: #eee9ce;
 }
-
-.art-corner {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  color: #758273;
-  font: 8px var(--mono);
-  letter-spacing: 0.08em;
+.visual-white {
+  background: #f9f9f9;
 }
 
-.detail-window {
-  position: relative;
-  display: flex;
-  width: min(72%, 370px);
-  min-height: 210px;
-  flex-direction: column;
-  padding: 18px 22px;
-  border: 1px solid rgba(255, 255, 255, 0.8);
-  border-radius: 5px;
-  background: #fafbf7;
-  box-shadow: 0 22px 55px rgba(37, 54, 38, 0.16);
-  transform: rotate(-2deg);
+.gallery-placeholder {
+  padding: 24px;
+  color: #526250;
+  text-align: center;
 }
 
-.window-top {
-  display: flex;
-  gap: 5px;
-}
-
-.window-top i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #cbd6c3;
-}
-
-.window-type {
-  margin-top: 31px;
-  color: #7e8d78;
-  font: 8px var(--mono);
-  letter-spacing: 0.08em;
+.gallery-placeholder > span {
+  font: 10px var(--mono);
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-.detail-window strong {
-  margin-top: 9px;
-  color: #263b2b;
-  font: 600 24px var(--display);
-  letter-spacing: -0.055em;
+.gallery-placeholder p {
+  margin: 10px 0 0;
+  color: #758273;
+  font-size: 11px;
 }
 
-.detail-window p {
-  max-width: 270px;
-  margin: 7px 0 20px;
-  color: #7c867c;
-  font-size: 10px;
-  line-height: 1.6;
+.gallery-placeholder code {
+  font: 10px var(--mono);
 }
 
-.window-footer {
-  display: flex;
-  justify-content: space-between;
-  margin-top: auto;
-  padding-top: 10px;
-  border-top: 1px solid #e8ece5;
-  color: #869187;
-  font: 7px var(--mono);
-}
-
-.window-footer span:last-child {
-  color: var(--green);
-  font-size: 12px;
-}
-
-.art-orbit {
+.gallery-count {
   position: absolute;
-  z-index: -1;
-  width: 450px;
-  height: 160px;
-  border: 1px solid rgba(32, 54, 39, 0.15);
+  top: 16px;
+  left: 16px;
+  padding: 7px 9px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #526250;
+  font: 8px var(--mono);
+  letter-spacing: 0.08em;
+}
+
+.gallery-control {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 0;
   border-radius: 50%;
-  transform: rotate(-36deg);
+  background: rgba(255, 255, 255, 0.9);
+  color: #263b2b;
+  cursor: pointer;
+  font-size: 22px;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.gallery-previous {
+  left: 14px;
+}
+
+.gallery-next {
+  right: 14px;
+}
+
+.gallery-control:hover {
+  background: white;
+}
+
+.gallery-dots {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  display: flex;
+  gap: 7px;
+  padding: 8px 10px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.85);
+  transform: translateX(-50%);
+}
+
+.gallery-dots button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #aab5a5;
+  cursor: pointer;
+}
+
+.gallery-dots button.active {
+  background: var(--green);
 }
 
 .detail-info {
@@ -401,7 +460,7 @@ h1 {
     gap: 35px;
   }
 
-  .detail-art {
+  .detail-gallery {
     min-height: 300px;
   }
 

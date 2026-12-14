@@ -10,7 +10,7 @@
           inas.tsabitah22@gmail.com <span>↗</span>
         </a>
         <div class="social-links">
-          <a href="tel:+6281293299060">Phone</a>
+          <a href="tel:+6281293299060">+6281293299060</a>
           <a
             href="https://www.linkedin.com/search/results/all/?keywords=Inas%20Tsabitah%20Dien"
             target="_blank"
@@ -22,6 +22,12 @@
             target="_blank"
             rel="noreferrer"
             >Instagram</a
+          >
+          <a
+            href="https://github.com/Tsabitah07/"
+            target="_blank"
+            rel="noreferrer"
+            >GitHub</a
           >
         </div>
         <p class="social-note">Find me on LinkedIn as Inas Tsabitah Dien</p>

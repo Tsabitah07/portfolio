@@ -11,14 +11,26 @@
       </div>
       <div class="skill-area">
         <div class="skill-list">
-          <span
-            v-for="(skill, index) in skills"
-            :key="skill"
+          <a
+            v-for="skill in skills"
+            :key="skill.name"
             class="skill-chip"
+            :href="skill.url"
+            target="_blank"
+            rel="noreferrer"
+            :aria-label="`${skill.name} official website`"
           >
-            <span class="skill-index">0{{ index + 1 }}</span
-            >{{ skill }}
-          </span>
+            <span class="skill-icons" aria-hidden="true">
+              <img
+                v-for="icon in skill.icons"
+                :key="icon"
+                :src="`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${icon}.svg`"
+                alt=""
+                loading="lazy"
+              />
+            </span>
+            <span>{{ skill.name }}</span>
+          </a>
         </div>
         <div class="language-box">
           <p class="language-heading">Languages</p>
@@ -70,23 +82,39 @@ import { languages, skills } from "@/data/portfolio";
   display: inline-flex;
   min-height: 42px;
   align-items: center;
-  gap: 10px;
-  padding: 0 13px;
+  gap: 8px;
+  padding: 0 11px;
   border: 1px solid #e6ebe3;
   border-radius: 4px;
   color: #34443a;
   font-size: 12px;
-  transition: border-color 150ms ease, background 150ms ease;
+  text-decoration: none;
+  transition: border-color 150ms ease, background 150ms ease,
+    transform 150ms ease;
 }
 
 .skill-chip:hover {
   border-color: #b7c8a9;
   background: #f5f8f0;
+  transform: translateY(-2px);
 }
 
-.skill-index {
-  color: #92a18d;
-  font: 9px var(--mono);
+.skill-chip:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.skill-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.skill-icons img {
+  display: block;
+  width: 19px;
+  height: 19px;
+  object-fit: contain;
 }
 
 .language-box {

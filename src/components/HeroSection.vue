@@ -12,12 +12,99 @@
           <a class="button button-primary" href="#projects"
             >Explore my work <span>↘</span></a
           >
-          <a
-            class="button button-quiet"
-            href="mailto:inas.tsabitah22@gmail.com"
-          >
-            Get in touch <span>↗</span>
-          </a>
+          <div class="contact-popover-anchor">
+            <button
+              ref="contactTrigger"
+              class="button button-quiet"
+              type="button"
+              aria-haspopup="dialog"
+              :aria-expanded="isContactOpen"
+              @click="isContactOpen = !isContactOpen"
+            >
+              Get in touch <span aria-hidden="true">↗</span>
+            </button>
+            <Teleport to="body">
+              <div
+                v-if="isContactOpen"
+                class="contact-modal-overlay"
+                @click.self="closeContactPopover"
+              >
+                <div
+                  ref="contactPopover"
+                  class="contact-popover"
+                  role="dialog"
+                  aria-modal="true"
+                  aria-label="Get in touch"
+                >
+                  <div class="popover-heading">
+                    <h2>Get in touch</h2>
+                    <button
+                      class="popover-close"
+                      type="button"
+                      aria-label="Close contact options"
+                      @click="closeContactPopover"
+                    >
+                      ×
+                    </button>
+                  </div>
+                  <div class="popover-links">
+                    <a href="mailto:inas.tsabitah22@gmail.com">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          d="M3 6.75A1.75 1.75 0 0 1 4.75 5h14.5A1.75 1.75 0 0 1 21 6.75v10.5A1.75 1.75 0 0 1 19.25 19H4.75A1.75 1.75 0 0 1 3 17.25V6.75Zm1.8-.25 7.2 5.4 7.2-5.4H4.8Zm14.7 1.5-7.05 5.29a.75.75 0 0 1-.9 0L4.5 8v9.25c0 .14.11.25.25.25h14.5c.14 0 .25-.11.25-.25V8Z"
+                        />
+                      </svg>
+                      <span>Email</span><span class="popover-arrow">↗</span>
+                    </a>
+                    <a href="tel:+6281293299060">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.57 1 1 0 0 1-.25 1.02l-2.2 2.2Z"
+                        />
+                      </svg>
+                      <span>Phone</span><span class="popover-arrow">↗</span>
+                    </a>
+                    <a
+                      href="https://www.linkedin.com/search/results/all/?keywords=Inas%20Tsabitah%20Dien"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2ZM8.34 18H5.67V9.4h2.67V18ZM7 8.22a1.55 1.55 0 1 1 0-3.1 1.55 1.55 0 0 1 0 3.1ZM18 18h-2.67v-4.18c0-1-.02-2.29-1.4-2.29-1.4 0-1.62 1.1-1.62 2.22V18H9.64V9.4h2.56v1.18h.04a2.8 2.8 0 0 1 2.52-1.39c2.7 0 3.2 1.78 3.2 4.1V18Z"
+                        />
+                      </svg>
+                      <span>LinkedIn</span><span class="popover-arrow">↗</span>
+                    </a>
+                    <a
+                      href="https://www.instagram.com/_inas.017_/"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"
+                        />
+                      </svg>
+                      <span>Instagram</span><span class="popover-arrow">↗</span>
+                    </a>
+                    <a
+                      href="https://github.com/Tsabitah07/"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.7.08-.69.08-.69 1.12.08 1.71 1.15 1.71 1.15 1 .1.79 2.3 3.4 1.62.1-.73.39-1.23.7-1.52-2.47-.28-5.07-1.23-5.07-5.48 0-1.21.43-2.2 1.15-2.98-.12-.28-.5-1.41.11-2.94 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.66.11 2.94.72.78 1.15 1.77 1.15 2.98 0 4.26-2.6 5.2-5.08 5.47.4.35.75 1.02.75 2.06v3.04c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"
+                        />
+                      </svg>
+                      <span>GitHub</span><span class="popover-arrow">↗</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </Teleport>
+          </div>
         </div>
         <div class="hero-meta">
           <span><i></i> Frontend & backend</span>
@@ -53,6 +140,45 @@
     </div>
   </section>
 </template>
+
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from "vue";
+
+const isContactOpen = ref(false);
+const contactTrigger = ref<HTMLButtonElement | null>(null);
+const contactPopover = ref<HTMLDivElement | null>(null);
+
+const closeContactPopover = () => {
+  isContactOpen.value = false;
+};
+
+const handleOutsideClick = (event: PointerEvent) => {
+  if (!(event.target instanceof Node)) return;
+  if (
+    !contactTrigger.value?.contains(event.target) &&
+    !contactPopover.value?.contains(event.target)
+  ) {
+    closeContactPopover();
+  }
+};
+
+const handleEscape = (event: KeyboardEvent) => {
+  if (event.key === "Escape" && isContactOpen.value) {
+    closeContactPopover();
+    contactTrigger.value?.focus();
+  }
+};
+
+onMounted(() => {
+  document.addEventListener("pointerdown", handleOutsideClick);
+  document.addEventListener("keydown", handleEscape);
+});
+
+onBeforeUnmount(() => {
+  document.removeEventListener("pointerdown", handleOutsideClick);
+  document.removeEventListener("keydown", handleEscape);
+});
+</script>
 
 <style scoped>
 .hero {
@@ -131,6 +257,87 @@ h1 span {
 .button-quiet {
   border: 1px solid var(--line);
   color: var(--ink);
+}
+
+.contact-modal-overlay {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  overflow-y: auto;
+  place-items: center;
+  padding: 24px;
+  background: rgba(22, 35, 25, 0.42);
+  backdrop-filter: blur(3px);
+}
+
+.contact-popover {
+  width: min(100%, 360px);
+  padding: 22px;
+  border: 1px solid #e6ebe3;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(18, 35, 22, 0.24);
+}
+
+.popover-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+
+.popover-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font: 600 16px var(--display);
+  letter-spacing: -0.04em;
+}
+
+.popover-close {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #f3f5f0;
+  color: #647363;
+  cursor: pointer;
+  font-size: 19px;
+  line-height: 1;
+}
+
+.popover-links {
+  display: grid;
+}
+
+.popover-links a {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 11px;
+  border-top: 1px solid #eef0eb;
+  color: #435347;
+  font-size: 12px;
+  transition: color 150ms ease;
+}
+
+.popover-links a:hover {
+  color: var(--green);
+}
+
+.popover-links svg {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  fill: currentColor;
+}
+
+.popover-arrow {
+  margin-left: auto;
+  color: #8c988d;
+  font-size: 11px;
 }
 
 .hero-meta {

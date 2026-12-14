@@ -1,3 +1,26 @@
+import internshipImage1 from "@/assets/image/manajemen-magang/1.png";
+import internshipImage2 from "@/assets/image/manajemen-magang/2.png";
+import internshipImage3 from "@/assets/image/manajemen-magang/3.png";
+import internshipImage4 from "@/assets/image/manajemen-magang/4.png";
+import internshipImage5 from "@/assets/image/manajemen-magang/5.png";
+
+import sunyiImage1 from "@/assets/image/kewarganegaraan/1.png";
+import sunyiImage2 from "@/assets/image/kewarganegaraan/2.png";
+import sunyiImage3 from "@/assets/image/kewarganegaraan/3.png";
+
+import himtikaImage1 from "@/assets/image/himtika/logo.jpeg";
+import himtikaImage2 from "@/assets/image/himtika/1.jpg";
+import himtikaImage3 from "@/assets/image/himtika/2.jpg";
+import himtikaImage4 from "@/assets/image/himtika/3.jpg";
+import himtikaImage5 from "@/assets/image/himtika/4.jpg";
+
+import crmImage1 from "@/assets/image/crm-website/dashboard.png";
+import crmImage2 from "@/assets/image/crm-website/profile.png";
+import crmImage3 from "@/assets/image/crm-website/auth.jpg";
+import crmImage4 from "@/assets/image/crm-website/img.png";
+
+import absenImage1 from "@/assets/image/m-chain/1.png";
+
 export interface PortfolioProject {
   slug: string;
   title: string;
@@ -9,6 +32,7 @@ export interface PortfolioProject {
   label?: string;
   number: string;
   visual: string;
+  images?: string[];
 }
 
 export const experiences = [
@@ -41,16 +65,56 @@ export const experiences = [
 ];
 
 export const skills = [
-  "Vue.js",
-  "JavaScript",
-  "React",
-  "Laravel",
-  "Tailwind CSS",
-  "PHP",
-  "Bootstrap",
-  "FastAPI",
-  "HTML & CSS",
-  "Python",
+  {
+    name: "Vue.js",
+    url: "https://vuejs.org/",
+    icons: ["vuejs/vuejs-original"],
+  },
+  {
+    name: "JavaScript",
+    url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+    icons: ["javascript/javascript-original"],
+  },
+  {
+    name: "React",
+    url: "https://react.dev/",
+    icons: ["react/react-original"],
+  },
+  {
+    name: "Laravel",
+    url: "https://laravel.com/",
+    icons: ["laravel/laravel-original"],
+  },
+  {
+    name: "Tailwind CSS",
+    url: "https://tailwindcss.com/",
+    icons: ["tailwindcss/tailwindcss-original"],
+  },
+  {
+    name: "PHP",
+    url: "https://www.php.net/",
+    icons: ["php/php-original"],
+  },
+  {
+    name: "Bootstrap",
+    url: "https://getbootstrap.com/",
+    icons: ["bootstrap/bootstrap-original"],
+  },
+  {
+    name: "FastAPI",
+    url: "https://fastapi.tiangolo.com/",
+    icons: ["fastapi/fastapi-original"],
+  },
+  {
+    name: "HTML & CSS",
+    url: "https://developer.mozilla.org/en-US/docs/Web/HTML",
+    icons: ["html5/html5-original", "css3/css3-original"],
+  },
+  {
+    name: "Python",
+    url: "https://www.python.org/",
+    icons: ["python/python-original"],
+  },
 ];
 
 export const projects: PortfolioProject[] = [
@@ -63,10 +127,17 @@ export const projects: PortfolioProject[] = [
     detail:
       "An internship data management project. Explore the repository for implementation details and the technologies used.",
     technologies: ["Laravel", "PHP"],
-    href: "https://github.com/Tsabitah07/manajemen_data_magang",
-    label: "GitHub repository",
+    href: "https://manajemen-data-magang-f2ss.vercel.app/",
+    label: "Visit the project",
     number: "01",
     visual: "visual-green",
+    images: [
+      internshipImage1,
+      internshipImage2,
+      internshipImage3,
+      internshipImage4,
+      internshipImage5,
+    ],
   },
   {
     slug: "social-projects",
@@ -81,19 +152,28 @@ export const projects: PortfolioProject[] = [
     label: "Visit the project",
     number: "02",
     visual: "visual-red",
+    images: [sunyiImage1, sunyiImage2, sunyiImage3],
   },
   {
-    slug: "bima-resto-api",
-    title: "Bima Resto API",
-    category: "Backend · API",
-    description: "A restaurant-focused API project.",
+    slug: "informatic-student-assosiation-seminar-workshop",
+    title: "Secretary in Informatic Student Association Seminar & Workshop",
+    category: "Organization",
+    description:
+      "A seminar and workshop project from the Informatic Student Association at Pradita University",
     detail:
-      "A backend API project for Bima Resto. Visit the repository to see its source code and implementation.",
-    technologies: ["FastAPI", "Python"],
-    href: "https://github.com/Tsabitah07/BimaRestoAPI",
-    label: "GitHub repository",
+      "A seminar and workshop project from the Informatic Student Association at Pradita University. Some of the events were held in collaboration with external organizations, while others were organized internally. As a secretary, I was responsible for managing the event's documentation and ensuring smooth communication between the organizing committee, participants and collaborators.",
+    technologies: ["Event management", "Documentation"],
+    href: "https://www.instagram.com/himtika.pradita?utm_source=ig_web_button_share_sheet&bqrl=ZDNlZDc0MzIxNw==",
+    label: "Visit IG Account",
     number: "03",
-    visual: "visual-peach",
+    visual: "visual-yellow",
+    images: [
+      himtikaImage1,
+      himtikaImage2,
+      himtikaImage3,
+      himtikaImage4,
+      himtikaImage5,
+    ],
   },
   {
     slug: "bima-resto-frontend",
@@ -107,6 +187,7 @@ export const projects: PortfolioProject[] = [
     label: "GitHub repository",
     number: "04",
     visual: "visual-lilac",
+    images: [],
   },
   {
     slug: "bima-resto-worker",
@@ -120,6 +201,7 @@ export const projects: PortfolioProject[] = [
     label: "GitHub repository",
     number: "05",
     visual: "visual-blue",
+    images: [],
   },
   {
     slug: "crm-airnav",
@@ -132,11 +214,12 @@ export const projects: PortfolioProject[] = [
     technologies: ["Fullstack development"],
     label: "Internal project",
     number: "06",
-    visual: "visual-ink",
+    visual: "visual-white",
+    images: [crmImage4, crmImage1, crmImage2, crmImage3],
   },
   {
     slug: "auto-absen-airnav",
-    title: "Auto Absen AirNav",
+    title: "M-Chain [ AirNav Attendance Application ]",
     category: "Mobile application",
     description: "An AirNav attendance project available on Google Play.",
     detail:
@@ -144,7 +227,8 @@ export const projects: PortfolioProject[] = [
     technologies: ["Mobile application"],
     label: "Available on Google Play",
     number: "07",
-    visual: "visual-yellow",
+    visual: "visual-white",
+    images: [crmImage4, absenImage1],
   },
 ];
 
