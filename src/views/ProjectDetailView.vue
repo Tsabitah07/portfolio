@@ -122,7 +122,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from "vue";
+import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import SiteFooter from "@/components/SiteFooter.vue";
 import SiteHeader from "@/components/SiteHeader.vue";
@@ -152,13 +152,23 @@ const showNextImage = () => {
   }
 };
 
+let carouselTimer: number | undefined;
+
 const updateTitle = () => {
   document.title = project.value
     ? `${project.value.title} — Inas Tsabitah Dien`
     : "Project not found — Inas Tsabitah Dien";
 };
 
-onMounted(updateTitle);
+onMounted(() => {
+  updateTitle();
+  carouselTimer = window.setInterval(showNextImage, 3000);
+});
+onUnmounted(() => {
+  if (carouselTimer !== undefined) {
+    window.clearInterval(carouselTimer);
+  }
+});
 watch(project, updateTitle);
 watch(project, () => {
   activeImageIndex.value = 0;

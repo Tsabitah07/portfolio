@@ -14,24 +14,11 @@
           :key="project.slug"
           class="project-card"
         >
-          <component
-            :is="project.href ? 'a' : RouterLink"
+          <RouterLink
             class="project-visual"
             :class="project.visual"
-            v-bind="
-              project.href
-                ? {
-                    href: project.href,
-                    target: '_blank',
-                    rel: 'noreferrer',
-                  }
-                : { to: `/projects/${project.slug}` }
-            "
-            :aria-label="
-              project.href
-                ? `Visit ${project.title} project`
-                : `View ${project.title} project details`
-            "
+            :to="`/projects/${project.slug}`"
+            :aria-label="`View ${project.title} project details`"
           >
             <span class="visual-number">{{ project.number }} / 07</span>
             <img
@@ -41,9 +28,8 @@
               :alt="`${project.title} preview`"
               loading="lazy"
             />
-            <span v-else class="image-placeholder">Add project image</span>
-            <span class="visual-arrow">↗</span>
-          </component>
+            <span v-else class="image-placeholder">Project Image</span>
+          </RouterLink>
           <div class="project-card-copy">
             <div>
               <span class="project-category">{{ project.category }}</span>

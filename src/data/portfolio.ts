@@ -119,8 +119,8 @@ export const skills = [
 
 export const projects: PortfolioProject[] = [
   {
-    slug: "manajemen-data-magang",
-    title: "Manajemen Data Magang",
+    slug: "ruang-magang",
+    title: "Ruang Magang",
     category: "Web application",
     description:
       "A project for managing internship data, built as a full-stack web application.",
