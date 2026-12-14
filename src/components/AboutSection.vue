@@ -109,11 +109,11 @@ import portraitImage from "@/assets/image/me/image.jpg";
 @media (max-width: 700px) {
   .about-grid {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 20px;
   }
 
   .about-copy {
-    margin-top: 20px;
+    padding-top: 0;
   }
 }
 </style>
