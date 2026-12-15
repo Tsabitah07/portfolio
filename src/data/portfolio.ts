@@ -14,12 +14,21 @@ import himtikaImage3 from "@/assets/image/himtika/2.jpg";
 import himtikaImage4 from "@/assets/image/himtika/3.jpg";
 import himtikaImage5 from "@/assets/image/himtika/4.jpg";
 
+import bimaImage1 from "@/assets/image/bima-resto/landing-page.png";
+import bimaImage2 from "@/assets/image/bima-resto/booking-page.png";
+import bimaImage3 from "@/assets/image/bima-resto/profile-page.png";
+
 import crmImage1 from "@/assets/image/crm-website/dashboard.png";
 import crmImage2 from "@/assets/image/crm-website/profile.png";
 import crmImage3 from "@/assets/image/crm-website/auth.jpg";
 import crmImage4 from "@/assets/image/crm-website/img.png";
 
 import absenImage1 from "@/assets/image/m-chain/1.png";
+
+import ruscareImage1 from "@/assets/image/ruscare/landing-page.png";
+import ruscareImage2 from "@/assets/image/ruscare/dashboard-utama.png";
+import ruscareImage3 from "@/assets/image/ruscare/dashboard-konsultasi.png";
+import ruscareImage4 from "@/assets/image/ruscare/dashboard-profil.png";
 
 export interface PortfolioProject {
   slug: string;
@@ -176,7 +185,7 @@ export const projects: PortfolioProject[] = [
     ],
   },
   {
-    slug: "bima-resto-frontend",
+    slug: "bima-resto",
     title: "Bima Resto",
     category: "Frontend",
     description: "The frontend companion project for the Bima Resto API.",
@@ -187,21 +196,7 @@ export const projects: PortfolioProject[] = [
     label: "GitHub repository",
     number: "04",
     visual: "visual-lilac",
-    images: [],
-  },
-  {
-    slug: "bima-resto-worker",
-    title: "Bima Resto Worker",
-    category: "Frontend · Worker",
-    description: "A worker-facing project in the Bima Resto suite.",
-    detail:
-      "A worker-facing frontend project in the Bima Resto suite. Visit the repository for source code and implementation details.",
-    technologies: ["Vue.js", "JavaScript"],
-    href: "https://github.com/Tsabitah07/bima-resto-frontend-worker",
-    label: "GitHub repository",
-    number: "05",
-    visual: "visual-blue",
-    images: [],
+    images: [bimaImage1, bimaImage2, bimaImage3],
   },
   {
     slug: "crm-airnav",
@@ -213,7 +208,7 @@ export const projects: PortfolioProject[] = [
       "An internal project at AirNav Indonesia. As an internal project, its source code is not publicly available.",
     technologies: ["Fullstack development"],
     label: "Internal project",
-    number: "06",
+    number: "05",
     visual: "visual-white",
     images: [crmImage4, crmImage1, crmImage2, crmImage3],
   },
@@ -226,9 +221,25 @@ export const projects: PortfolioProject[] = [
       "An AirNav attendance-related application. The app is available on Google Play; a direct store link was not provided.",
     technologies: ["Mobile application"],
     label: "Available on Google Play",
-    number: "07",
+    href: "https://play.google.com/store/apps/details?id=com.airnavindonesia.mchain&pcampaignid=web_share",
+    number: "06",
     visual: "visual-white",
     images: [crmImage4, absenImage1],
+  },
+  {
+    slug: "ruscare-website",
+    title: "Ruscare Website",
+    category: "Website",
+    description:
+      "A website to schedule counseling sessions with school counselors in SMK Raden Umar Said, Kudus.",
+    detail:
+      "A website to schedule counseling sessions with school counselors in SMK Raden Umar Said, Kudus. The website is currently under development and not yet publicly available.",
+    technologies: ["Next.js", "Tailwind CSS", "Laravel", "PHP", "MySQL"],
+    href: "https://ruscare.vercel.app/",
+    label: "Under Hold",
+    number: "07",
+    visual: "visual-blue",
+    images: [ruscareImage1, ruscareImage2, ruscareImage3, ruscareImage4],
   },
 ];
 
